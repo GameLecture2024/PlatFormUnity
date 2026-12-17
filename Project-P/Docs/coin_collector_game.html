@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WASD 동전 먹기 게임</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #1a1a2e;
+            color: #ffffff;
+            font-family: 'Malgun Gothic', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            user-select: none;
+        }
+        h1 {
+            margin: 0 0 10px 0;
+            font-size: 24px;
+            color: #ffd700;
+        }
+        #ui {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 10px;
+            font-size: 18px;
+            background: #16213e;
+            padding: 10px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+        canvas {
+            background-color: #0f3460;
+            border: 4px solid #e94560;
+            border-radius: 8px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+        }
+        #controls {
+            margin-top: 12px;
+            font-size: 14px;
+            color: #a0a0c0;
+        }
+        button {
+            margin-top: 10px;
+            padding: 8px 16px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #1a1a2e;
+            background-color: #ffd700;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            display: none;
+        }
+        button:hover {
+            background-color: #ffea70;
+        }
+    </style>
+</head>
+<body>
+    <h1>🪙 동전 수집가</h1>
+    <div id="ui">
+        <div>남은 동전: <span id="coinCount">0</span></div>
+        <div>경과 시간: <span id="timer">0.0</span>초</div>
+    </div>
+    <canvas id="gameCanvas" width="600" height="400"></canvas>
+    <div id="controls">조작법: <b>W, A, S, D</b> 또는 <b>방향키</b>로 이동</div>
+    <button id="restartBtn" onclick="initGame()">다시 시작 (R)</button>
+
+    <script>
+        const canvas = document.getElementById("gameCanvas");
+        const ctx = canvas.getContext("2d");
+        const coinCountEl = document.getElementById("coinCount");
+        const timerEl = document.getElementById("timer");
+        const restartBtn = document.getElementById("restartBtn");
+
+        const TOTAL_COINS = 15;
+        let player = {};
+        let coins = [];
+        let keys = {};
+        let startTime = 0;
+        let elapsedTime = 0;
+        let isCleared = false;
+        let animationId;
+
+        function initGame() {
+            player = {
+                x: canvas.width / 2,
+                y: canvas.height / 2,
+                radius: 14,
+                speed: 4,
+                color: "#4ecca3"
+            };
+
+            coins = [];
+            for (let i = 0; i < TOTAL_COINS; i++) {
+                coins.push({
+                    x: Math.random() * (canvas.width - 40) + 20,
+                    y: Math.random() * (canvas.height - 40) + 20,
+                    radius: 8,
+                    collected: false
+                });
+            }
+
+            isCleared = false;
+            startTime = performance.now();
+            restartBtn.style.display = "none";
+            updateUI();
+
+            if (animationId) cancelAnimationFrame(animationId);
+            gameLoop();
+        }
+
+        window.addEventListener("keydown", (e) => {
+            keys[e.key.toLowerCase()] = true;
+            if (isCleared && e.key.toLowerCase() === "r") {
+                initGame();
+            }
+        });
+
+        window.addEventListener("keyup", (e) => {
+            keys[e.key.toLowerCase()] = false;
+        });
+
+        function update() {
+            if (isCleared) return;
+
+            elapsedTime = ((performance.now() - startTime) / 1000).toFixed(1);
+
+            let dx = 0;
+            let dy = 0;
+
+            if (keys["w"] || keys["arrowup"]) dy -= 1;
+            if (keys["s"] || keys["arrowdown"]) dy += 1;
+            if (keys["a"] || keys["arrowleft"]) dx -= 1;
+            if (keys["d"] || keys["arrowright"]) dx += 1;
+
+            if (dx !== 0 && dy !== 0) {
+                const length = Math.hypot(dx, dy);
+                dx /= length;
+                dy /= length;
+            }
+
+            player.x += dx * player.speed;
+            player.y += dy * player.speed;
+
+            // 벽 충돌 제한
+            player.x = Math.max(player.radius, Math.min(canvas.width - player.radius, player.x));
+            player.y = Math.max(player.radius, Math.min(canvas.height - player.radius, player.y));
+
+            // 동전 충돌 판정
+            let remaining = 0;
+            for (let coin of coins) {
+                if (!coin.collected) {
+                    const dist = Math.hypot(player.x - coin.x, player.y - coin.y);
+                    if (dist < player.radius + coin.radius) {
+                        coin.collected = true;
+                    } else {
+                        remaining++;
+                    }
+                }
+            }
+
+            updateUI(remaining);
+
+            if (remaining === 0) {
+                isCleared = true;
+                restartBtn.style.display = "inline-block";
+            }
+        }
+
+        function updateUI(remaining = TOTAL_COINS) {
+            coinCountEl.textContent = remaining;
+            timerEl.textContent = elapsedTime;
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // 동전 그리기
+            for (let coin of coins) {
+                if (!coin.collected) {
+                    ctx.beginPath();
+                    ctx.arc(coin.x, coin.y, coin.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = "#ffd700";
+                    ctx.fill();
+                    ctx.lineWidth = 2;
+                    ctx.strokeStyle = "#ffa500";
+                    ctx.stroke();
+                    ctx.closePath();
+                }
+            }
+
+            // 플레이어 그리기
+            ctx.beginPath();
+            ctx.arc(player.x, player.y, player.radius, 0, Math.PI * 2);
+            ctx.fillStyle = player.color;
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = "#ffffff";
+            ctx.stroke();
+            ctx.closePath();
+
+            // 클리어 화면
+            if (isCleared) {
+                ctx.fillStyle = "rgba(0, 0, 0, 0.7)";
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                ctx.fillStyle = "#ffd700";
+                ctx.font = "bold 36px 'Malgun Gothic', sans-serif";
+                ctx.textAlign = "center";
+                ctx.fillText("🎉 클리어 완료! 🎉", canvas.width / 2, canvas.height / 2 - 15);
+
+                ctx.fillStyle = "#ffffff";
+                ctx.font = "20px 'Malgun Gothic', sans-serif";
+                ctx.fillText(`기록: ${elapsedTime}초`, canvas.width / 2, canvas.height / 2 + 25);
+            }
+        }
+
+        function gameLoop() {
+            update();
+            draw();
+            animationId = requestAnimationFrame(gameLoop);
+        }
+
+        initGame();
+    </script>
+</body>
+</html>
