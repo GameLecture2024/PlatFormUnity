@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c39c6bae4fe3c4547b1e284b5ca5c420, type: 3}
+  m_Name: AirplaneData_Stunt
+  m_EditorClassIdentifier: Assembly-CSharp::AirplaneDataSO
+  airplaneName: "2. \uACE1\uC608 \uBE44\uD589\uAE30"
+  description: "[360\uB3C4 \uACF5\uC911 \uB8E8\uD504] \uAC01\uB3C4 \uC81C\uD55C \uC5C6\uC774
+    \uACF5\uC911\uC81C\uBE44\uAC00 \uAC00\uB2A5\uD55C \uBCF5\uC5FD \uACE1\uC608\uAE30"
+  maxSpeed: 26
+  acceleration: 14
+  dragOnGround: 3.8
+  takeoffSpeed: 11
+  pitchSpeed: 145
+  liftForce: 0.85
+  gravityScaleValue: 1.1

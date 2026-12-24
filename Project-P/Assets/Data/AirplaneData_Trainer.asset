@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c39c6bae4fe3c4547b1e284b5ca5c420, type: 3}
+  m_Name: AirplaneData_Trainer
+  m_EditorClassIdentifier: Assembly-CSharp::AirplaneDataSO
+  airplaneName: "1. \uD6C8\uB828\uC6A9 \uACBD\uBE44\uD589\uAE30"
+  description: "[\uC790\uB3D9 \uC218\uD3C9 \uBCF5\uC6D0] \uBC29\uD5A5\uD0A4\uB97C
+    \uB193\uC73C\uBA74 \uC218\uD3C9 \uC790\uC138\uB85C \uC790\uB3D9 \uBCF5\uADC0\uD558\uB294
+    \uC785\uBB38\uAE30"
+  maxSpeed: 20
+  acceleration: 8
+  dragOnGround: 3.2
+  takeoffSpeed: 9
+  pitchSpeed: 75
+  liftForce: 0.9
+  gravityScaleValue: 1

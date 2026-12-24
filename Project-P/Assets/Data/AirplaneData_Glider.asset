@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c39c6bae4fe3c4547b1e284b5ca5c420, type: 3}
+  m_Name: AirplaneData_Glider
+  m_EditorClassIdentifier: Assembly-CSharp::AirplaneDataSO
+  airplaneName: "5. \uAE00\uB77C\uC774\uB354"
+  description: "[\uC704\uCE58\uC5D0\uB108\uC9C0 \uD65C\uACF5] \uD558\uAC15 \uC2DC
+    \uAC00\uC18D\uD558\uACE0 \uC0C1\uC2B9 \uC2DC \uC591\uB825\uC73C\uB85C \uAE38\uAC8C
+    \uD65C\uACF5"
+  maxSpeed: 24
+  acceleration: 6
+  dragOnGround: 1.4
+  takeoffSpeed: 7
+  pitchSpeed: 80
+  liftForce: 1.15
+  gravityScaleValue: 0.55
