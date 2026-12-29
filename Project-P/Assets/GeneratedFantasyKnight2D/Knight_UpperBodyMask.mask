@@ -1,0 +1,129 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!319 &31900000
+AvatarMask:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Knight_UpperBodyMask
+  m_Mask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+  m_Elements:
+  - m_Path: 
+    m_Weight: 0
+  - m_Path: Hips_Pivot
+    m_Weight: 0
+  - m_Path: Hips_Pivot/LegBack_Pivot
+    m_Weight: 0
+  - m_Path: Hips_Pivot/LegBack_Pivot/05_LegR_Thigh
+    m_Weight: 0
+  - m_Path: Hips_Pivot/LegBack_Pivot/06_LegR_KneeGuard
+    m_Weight: 0
+  - m_Path: Hips_Pivot/LegBack_Pivot/07_LegR_KneeGold
+    m_Weight: 0
+  - m_Path: Hips_Pivot/LegBack_Pivot/08_LegR_Greave
+    m_Weight: 0
+  - m_Path: Hips_Pivot/LegBack_Pivot/09_LegR_Boot
+    m_Weight: 0
+  - m_Path: Hips_Pivot/LegFront_Pivot
+    m_Weight: 0
+  - m_Path: Hips_Pivot/LegFront_Pivot/10_LegL_Thigh
+    m_Weight: 0
+  - m_Path: Hips_Pivot/LegFront_Pivot/11_LegL_KneeGuard
+    m_Weight: 0
+  - m_Path: Hips_Pivot/LegFront_Pivot/12_LegL_KneeGold
+    m_Weight: 0
+  - m_Path: Hips_Pivot/LegFront_Pivot/13_LegL_Greave
+    m_Weight: 0
+  - m_Path: Hips_Pivot/LegFront_Pivot/14_LegL_Boot
+    m_Weight: 0
+  - m_Path: Hips_Pivot/UpperBody_Pivot
+    m_Weight: 1
+  - m_Path: Hips_Pivot/UpperBody_Pivot/Cape_Pivot
+    m_Weight: 1
+  - m_Path: Hips_Pivot/UpperBody_Pivot/Cape_Pivot/01_Cape_Main
+    m_Weight: 1
+  - m_Path: Hips_Pivot/UpperBody_Pivot/Cape_Pivot/02_Cape_Shadow
+    m_Weight: 1
+  - m_Path: Hips_Pivot/UpperBody_Pivot/Cape_Pivot/03_Cape_Tatter1
+    m_Weight: 1
+  - m_Path: Hips_Pivot/UpperBody_Pivot/Cape_Pivot/04_Cape_Tatter2
+    m_Weight: 1
+  - m_Path: Hips_Pivot/UpperBody_Pivot/Head_Pivot
+    m_Weight: 1
+  - m_Path: Hips_Pivot/UpperBody_Pivot/Head_Pivot/27_Head_Face
+    m_Weight: 1
+  - m_Path: Hips_Pivot/UpperBody_Pivot/Head_Pivot/28_Head_Hair
+    m_Weight: 1
+  - m_Path: Hips_Pivot/UpperBody_Pivot/Head_Pivot/29_Head_Eye
+    m_Weight: 1
+  - m_Path: Hips_Pivot/UpperBody_Pivot/Head_Pivot/30_Helmet_Dome
+    m_Weight: 1
+  - m_Path: Hips_Pivot/UpperBody_Pivot/Head_Pivot/31_Helmet_Crest
+    m_Weight: 1
+  - m_Path: Hips_Pivot/UpperBody_Pivot/Head_Pivot/32_Helmet_Visor
+    m_Weight: 1
+  - m_Path: Hips_Pivot/UpperBody_Pivot/Head_Pivot/33_Helmet_Cheek
+    m_Weight: 1
+  - m_Path: Hips_Pivot/UpperBody_Pivot/Head_Pivot/34_Helmet_WingTop
+    m_Weight: 1
+  - m_Path: Hips_Pivot/UpperBody_Pivot/Head_Pivot/35_Helmet_WingLow
+    m_Weight: 1
+  - m_Path: Hips_Pivot/UpperBody_Pivot/SwordArm_Pivot
+    m_Weight: 1
+  - m_Path: Hips_Pivot/UpperBody_Pivot/SwordArm_Pivot/36_PauldronL_Base
+    m_Weight: 1
+  - m_Path: Hips_Pivot/UpperBody_Pivot/SwordArm_Pivot/37_PauldronL_Rim
+    m_Weight: 1
+  - m_Path: Hips_Pivot/UpperBody_Pivot/SwordArm_Pivot/38_ArmL_Upper
+    m_Weight: 1
+  - m_Path: Hips_Pivot/UpperBody_Pivot/SwordArm_Pivot/39_ArmL_Gauntlet
+    m_Weight: 1
+  - m_Path: Hips_Pivot/UpperBody_Pivot/SwordArm_Pivot/40_ArmL_Hand
+    m_Weight: 1
+  - m_Path: Hips_Pivot/UpperBody_Pivot/SwordArm_Pivot/41_Sword_Pommel
+    m_Weight: 1
+  - m_Path: Hips_Pivot/UpperBody_Pivot/SwordArm_Pivot/42_Sword_Grip
+    m_Weight: 1
+  - m_Path: Hips_Pivot/UpperBody_Pivot/SwordArm_Pivot/43_Sword_Guard
+    m_Weight: 1
+  - m_Path: Hips_Pivot/UpperBody_Pivot/SwordArm_Pivot/44_Sword_Blade
+    m_Weight: 1
+  - m_Path: Hips_Pivot/UpperBody_Pivot/SwordArm_Pivot/45_Sword_Core
+    m_Weight: 1
+  - m_Path: Hips_Pivot/UpperBody_Pivot/ShieldArm_Pivot
+    m_Weight: 1
+  - m_Path: Hips_Pivot/UpperBody_Pivot/ShieldArm_Pivot/46_PauldronR_Base
+    m_Weight: 1
+  - m_Path: Hips_Pivot/UpperBody_Pivot/ShieldArm_Pivot/47_Shield_Rim
+    m_Weight: 1
+  - m_Path: Hips_Pivot/UpperBody_Pivot/ShieldArm_Pivot/48_Shield_Wood
+    m_Weight: 1
+  - m_Path: Hips_Pivot/UpperBody_Pivot/ShieldArm_Pivot/49_Shield_Cross
+    m_Weight: 1
+  - m_Path: Hips_Pivot/UpperBody_Pivot/ShieldArm_Pivot/50_Shield_Boss
+    m_Weight: 1
+  - m_Path: Hips_Pivot/UpperBody_Pivot/22_Torso_Base
+    m_Weight: 1
+  - m_Path: Hips_Pivot/UpperBody_Pivot/23_Torso_ChestGold
+    m_Weight: 1
+  - m_Path: Hips_Pivot/UpperBody_Pivot/24_Torso_Core
+    m_Weight: 1
+  - m_Path: Hips_Pivot/UpperBody_Pivot/25_Scarf_Wrap
+    m_Weight: 1
+  - m_Path: Hips_Pivot/UpperBody_Pivot/26_Scarf_Fold
+    m_Weight: 1
+  - m_Path: Hips_Pivot/15_Waist_Belt
+    m_Weight: 0
+  - m_Path: Hips_Pivot/16_Waist_Buckle
+    m_Weight: 0
+  - m_Path: Hips_Pivot/17_Tabard_Center
+    m_Weight: 0
+  - m_Path: Hips_Pivot/18_Tabard_Trim
+    m_Weight: 0
+  - m_Path: Hips_Pivot/19_Tasset_Left
+    m_Weight: 0
+  - m_Path: Hips_Pivot/20_Tasset_Right
+    m_Weight: 0
+  - m_Path: Hips_Pivot/21_Tasset_TrimL
+    m_Weight: 0
